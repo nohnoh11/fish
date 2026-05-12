@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fish AI System</title>
+<link rel="icon" href="fish.jpg">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+
+</head>
+<body>
+<div class="app">
+    <!-- TITLE WITH LOGO -->
+    <div class="title-wrapper">
+        <img src="fish.jpg" alt="Logo" class="app-logo">
+        <h1>Fishify AI Detector</h1>
+        <img src="fish.jpg" alt="Logo" class="app-logo">
+    </div>
+
+    <div class="card">
+        <!-- CAMERA + IMAGE DISPLAY -->
+        <div class="media-wrapper">
+            <video id="webcam" autoplay playsinline style="display:none;"></video>
+            <img id="preview" alt="Preview" style="display:none;">
+        </div>
+        <!-- FILE UPLOAD -->
+        <input type="file" id="uploadImage" accept="image/*" hidden>
+        <!-- BUTTONS -->
+        <div class="buttons">
+            <div class="cam-wrapper">
+                <button onclick="toggleCamMenu()">📷 Camera</button>
+                <div id="camMenu" class="cam-menu" style="display:none;">
+                    <button onclick="startLiveCamera(); closeCamMenu()">📹 Live Camera</button>
+                    <button onclick="openSnapshotCamera(); closeCamMenu()">📸 Camera (Photo)</button>
+                </div>
+            </div>
+            <button onclick="stopCamera()">⛔ Stop</button>
+            <button onclick="document.getElementById('uploadImage').click()">📤 Upload</button>
+            <button onclick="analyzeImage()">🔍 Analyze</button>
+            <button onclick="toggleHistory()">🕒 History</button>
+        </div>
+        <!-- RESULT -->
+        <div id="result"></div>
+        <!-- TOP MATCH -->
+        <div id="topMatch" style="display:none;">
+            <h3>🏆 Best Match</h3>
+            <div id="topMatchContent"></div>
+        </div>
+        <!-- ALL PROBABILITIES -->
+        <div id="probabilities"></div>
+    </div>
+    <!-- HISTORY BOX -->
+    <div id="historyBox" style="display:none;"></div>
+</div>
+<script src="script.js?v=6"></script>
+</body>
+</html>
